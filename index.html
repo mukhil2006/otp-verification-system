@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP - Secure Authentication</title>
+    <meta name="description" content="Secure OTP Verification page. Enter the 6-digit verification code sent to your email to continue.">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background visual effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    
+    <main class="container">
+        <!-- Main Verification Card -->
+        <div class="card" id="verificationCard">
+            <!-- Back arrow button -->
+            <button class="btn-back" id="backBtn" aria-label="Go back to login">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+
+            <!-- Card Header -->
+            <header class="card-header">
+                <!-- Glowing Shield Icon -->
+                <div class="icon-container">
+                    <div class="icon-pulse"></div>
+                    <svg class="shield-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="url(#gradientAccent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <defs>
+                            <linearGradient id="gradientAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="var(--color-primary)" />
+                                <stop offset="100%" stop-color="var(--color-secondary)" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h1 class="card-title">Security Verification</h1>
+                <p class="card-subtitle">We have sent a 6-digit verification code to <span class="email-highlight" id="userEmail">u***r@example.com</span>. Please enter it below to verify your account.</p>
+            </header>
+
+            <!-- Verification Form -->
+            <form id="otpForm" autocomplete="off" novalidate>
+                <!-- Inputs Container -->
+                <div class="otp-inputs-wrapper">
+                    <div class="otp-inputs" id="otpInputsContainer">
+                        <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-1" aria-label="Digit 1 of 6" required>
+                        <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-2" aria-label="Digit 2 of 6" required>
+                        <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-3" aria-label="Digit 3 of 6" required>
+                        <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-4" aria-label="Digit 4 of 6" required>
+                        <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-5" aria-label="Digit 5 of 6" required>
+                        <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-6" aria-label="Digit 6 of 6" required>
+                    </div>
+                </div>
+
+                <!-- Error feedback message (shakes on activation) -->
+                <div class="error-container" id="errorContainer" aria-live="polite">
+                    <svg class="error-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span id="errorMessage">Invalid verification code. Please try again.</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-verify" id="verifyBtn">
+                    <span class="btn-text">Verify Code</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </form>
+
+            <!-- Card Footer (Resend Info) -->
+            <footer class="card-footer">
+                <p class="resend-text">
+                    Didn't receive the code?
+                    <button class="btn-resend" id="resendBtn" disabled>
+                        Resend in <span id="timerCount">30</span>s
+                    </button>
+                </p>
+            </footer>
+        </div>
+
+        <!-- Success Screen Card (Initially hidden) -->
+        <div class="card card-success" id="successCard" style="display: none;">
+            <div class="success-icon-wrapper">
+                <div class="success-glow"></div>
+                <div class="success-ring"></div>
+                <svg class="success-check" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2 class="card-title">Verification Successful</h2>
+            <p class="card-subtitle">Your identity has been verified successfully. Welcome back to your account!</p>
+            
+            <button class="btn-continue" id="continueBtn">
+                Continue to Dashboard
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
